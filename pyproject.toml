@@ -33,6 +33,16 @@ Repository = "https://github.com/tschm/phi-functions"
 [dependency-groups]
 test = ["hypothesis>=6.100", "pytest>=9.1.1", "pytest-cov>=5.0"]
 
+[tool.rhiza-task]
+# scipy is BSD-3-Clause, but its wheel's License metadata is the whole bundled LICENSES
+# text, which includes the vendored libgfortran/libquadmath runtime -- "GPL-3.0-or-later
+# WITH GCC-exception-3.1" and "LGPL-2.1-or-later".
+# `--fail-on=GPL;LGPL;AGPL --partial-match` matches those substrings and fails the
+# `license` gate. That is no copyleft obligation -- the GCC runtime exception permits
+# linking non-GPL code -- so this is a false positive: exempt scipy by name rather than
+# loosening the fail-on list.
+license-ignore-packages = ["scipy"]
+
 [tool.bumpversion]
 current_version = "0.3.0"
 tag = false
