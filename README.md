@@ -24,6 +24,17 @@ The phi functions are `phi_0(z) = exp(z)` and `phi_l(z) = (phi_{l-1}(z) - 1/(l-1
 | `phi_functions.matrix` | `PhiSolver` and `phi_matvec`: `phi_l(hA) b` for several `l` from one set of poles, with dense or sparse LU factorizations that are computed once and reused across time steps. |
 | `phi_functions.halphen` | Halphen's constant `1/9.28903...`, the geometric rate at which the errors decay. |
 
+## Installation
+
+The package is not on PyPI. Install it from the git repository; it needs Python 3.12 or newer:
+
+```bash
+pip install "git+https://github.com/tschm/phi-functions"
+```
+
+In a project managed by [uv](https://docs.astral.sh/uv/), use
+`uv add "git+https://github.com/tschm/phi-functions"` instead.
+
 ## Usage
 
 Near-best rational approximation of `phi_1` with six poles, accurate to about `1e-7` on the negative axis:

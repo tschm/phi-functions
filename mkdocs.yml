@@ -11,5 +11,24 @@ repo_name: tschm/phi-functions
 
 nav:
   - Home: index.md
+  - API: api.md
   - Development:
       - Rhiza: development/rhiza.md
+
+# Lists are replaced, not merged, by a config that inherits, so this restates the base's
+# plugins. The additions are `paths`, because the package lives under src/, and the options
+# that show the public names without their (partly private) module path.
+plugins:
+  - search
+  - mkdocstrings:
+      handlers:
+        python:
+          paths: [src]
+          options:
+            docstring_style: google
+            show_source: true
+            show_root_heading: true
+            show_root_full_path: false
+            show_symbol_type_heading: true
+            show_symbol_type_toc: true
+            heading_level: 3
