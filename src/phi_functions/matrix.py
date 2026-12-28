@@ -8,6 +8,11 @@ same ``x_j``. For real data the poles come in conjugate pairs and only half of t
 
 The common poles come from :func:`phi_functions.poles.common_pole_approximations`, either from a
 Carathéodory-Fejér approximation or from a Talbot-type contour.
+
+The approximations are accurate on the negative real axis only, so the spectrum of ``h A`` must lie on or close
+to ``(-inf, 0]``, as it does for a negative semidefinite ``A`` and ``h > 0``. Lu's shift ``s`` extends the
+interval to ``(-inf, s]``. Nothing checks this: for eigenvalues further away, in particular large positive or
+large imaginary ones, the result is wrong and no error or warning is raised.
 """
 
 from __future__ import annotations
@@ -93,6 +98,11 @@ class PhiSolver:
 
     Each shifted matrix ``h A - z_j I`` is factorized once, on first use, so calling the solver repeatedly -
     once per time step of an exponential integrator - costs only triangular solves.
+
+    The spectrum of ``h A`` must lie on or close to the negative real axis ``(-inf, 0]``, or ``(-inf, s]`` with
+    Lu's shift ``s`` (``shift``, by default ``1`` when ``base_order`` is ``0``). This is not checked: for
+    eigenvalues further away, such as large positive or large imaginary ones, the result is wrong and no error
+    or warning is raised. Use :func:`phi_functions.phi.phi_matrix` for small dense matrices of that kind.
 
     Examples:
         For ``A = -I`` every ``phi_l(A) b`` is ``phi_l(-1) b``:
@@ -186,6 +196,10 @@ def phi_matvec(
 
     Convenience wrapper around :class:`PhiSolver` for a single right-hand side. Build a :class:`PhiSolver`
     directly when the same operator is applied repeatedly.
+
+    The spectrum of ``h A`` must lie on or close to the negative real axis ``(-inf, 0]``, or ``(-inf, s]`` with
+    Lu's shift ``s``. This is not checked: for eigenvalues further away the result is wrong and no error or
+    warning is raised, see :class:`PhiSolver`.
 
     Args:
         a: Square matrix ``A``, dense or SciPy sparse.
